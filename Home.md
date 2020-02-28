@@ -12,6 +12,9 @@
 |[Centos7下安装Maven](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Maven)|https://maven.apache.org/download.cgi||
 |[Mac下安装和卸载Mysql](https://github.com/ymdx0610/ymdx-software-installation/wiki/Mac下安装和卸载Mysql)|https://pan.baidu.com/s/1Unn7vaN6vShVXNGJTHXGxQ|czxa|
 |[Centos7下安装与卸载Mysql](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装与卸载Mysql)|https://pan.baidu.com/s/1gOGF-KcSUa6XmSpaNk5UcA|oxew|
+|[Centos7下升级安装Ruby](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下升级安装Ruby)|||
+|[Centos7下安装Redis（单机版）](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Redis（单机版）)|https://pan.baidu.com/s/12bMgqgU9WFLzZUeQbm20Hg|5ik8|
+|[Centos7下安装Redis（集群版）](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Redis（集群版）)|https://pan.baidu.com/s/12bMgqgU9WFLzZUeQbm20Hg|5ik8|
 
 
 
