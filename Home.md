@@ -16,6 +16,7 @@
 |[Centos7下安装Redis（单机版）](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Redis（单机版）)|https://pan.baidu.com/s/12bMgqgU9WFLzZUeQbm20Hg|5ik8|
 |[Centos7下安装Redis（集群版）](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Redis（集群版）)|https://pan.baidu.com/s/12bMgqgU9WFLzZUeQbm20Hg|5ik8|
 |[Mac和Centos7下安装MongoDB](https://github.com/ymdx0610/ymdx-software-installation/wiki/Mac和Centos7下安装MongoDB)|||
+|[Centos7下安装MongoDB](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装MongoDB)|||
 |[Centos7下安装ActiveMQ](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装ActiveMQ)|||
 |[Centos7下安装RabbitMQ](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装RabbitMQ)|||
 |[Centos7下安装Zookeeper和Kafka（单机版）](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Zookeeper和Kafka（单机版）)|||
