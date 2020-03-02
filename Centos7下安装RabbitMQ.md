@@ -33,7 +33,7 @@ yum install unixODBC unixODBC-devel
 ```
 - 进入解压目录，进行编译  
 ```
-cd otp_src_21.2
+cd /opt/app/erlang/otp_src_22.0/
 ./otp_build autoconf
 ./configure
 make
@@ -71,10 +71,11 @@ sudo rpm -Uvh https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.7
 sudo rpm -Uvh rabbitmq-server-3.7.17-1.el7.noarch.rpm 
 ```  
 
-> warning: rabbitmq-server-3.7.17-1.el7.noarch.rpm: Header V4 RSA/SHA256 Signature, key ID 6026dfca: NOKEY  
-error: Failed dependencies:  
-erlang >= 20.3 is needed by rabbitmq-server-3.7.17-1.el7.noarch  
-
+```text
+警告：rabbitmq-server-3.7.17-1.el7.noarch.rpm: 头V4 RSA/SHA256 Signature, 密钥 ID 6026dfca: NOKEY
+错误：依赖检测失败：
+        erlang >= 20.3 被 rabbitmq-server-3.7.17-1.el7.noarch 需要
+```
 上述错误及解决方案：  
 ```
 yum -y install epel-release
@@ -108,7 +109,7 @@ sudo firewall-cmd --reload
 ```
 
 > 访问安装好的服务器下的rabbitmq  
-http://172.16.49.135:15672/  
+http://172.16.49.131:15672/  
 账号：guest  
 密码：guest  
 rabbitmq从3.3.0开始禁止使用guest/guest权限通过除localhost外的访问，此版本为3.7  
@@ -138,7 +139,7 @@ sudo vi /etc/rabbitmq/rabbitmq.config
 ].
 ```
 #### 3.访问
-http://172.16.49.135:15672/  
+http://172.16.49.131:15672/  
 账号：admin  
 密码：123456  
 
