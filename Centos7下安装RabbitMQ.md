@@ -56,13 +56,20 @@ erl -version
 ``` erl ```
 
 #### 4.安装socat
-``` yum install -y socat ```
+``` 
+yum install -y socat 
+```
 
 ### 二、安装RabbitMQ
 #### 1.[下载地址](https://www.rabbitmq.com/install-rpm.html#downloads)
 #### 2.RPM方式安装
-``` sudo rpm -Uvh https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.7.17/rabbitmq-server-3.7.17-1.el7.noarch.rpm ```
-若网络慢，可先下载rpm包，然后安装：``` sudo rpm -Uvh rabbitmq-server-3.7.17-1.el7.noarch.rpm ```
+``` 
+sudo rpm -Uvh https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.7.17/rabbitmq-server-3.7.17-1.el7.noarch.rpm 
+```  
+若网络慢，可先下载rpm包，然后安装：
+``` 
+sudo rpm -Uvh rabbitmq-server-3.7.17-1.el7.noarch.rpm 
+```  
 
 > warning: rabbitmq-server-3.7.17-1.el7.noarch.rpm: Header V4 RSA/SHA256 Signature, key ID 6026dfca: NOKEY  
 error: Failed dependencies:  
