@@ -74,12 +74,13 @@ Starting zookeeper ... STARTED
 
 ### 三、安装kafka
 ```
-mkdir -p /opt/app/kafka
+mkdir -p /opt/app/kafka/
+cd /opt/download/
 tar -zxvf kafka_2.11-2.3.0.tgz -C /opt/app/kafka/
 cd /opt/app/kafka//kafka_2.11-2.3.0/config/
 
 - vim server.properties
-（1）将log.dirs=/tmp/kafka-logs 修改为 log.dirs=/opt/app/kafka/kafka_2.11-2.3.0/data/kafka-logs
+（1）将log.dirs=/tmp/kafka-logs 修改为 log.dirs=/opt/app/kafka/data/kafka-logs
 （2）添加配置：listeners=PLAINTEXT://172.16.49.131:9092
 （3）添加配置：advertised.listeners=PLAINTEXT://172.16.49.131:9092
 （4）将zookeeper.connect=localhost:2181 修改为 zookeeper.connect=172.16.49.131:2181
