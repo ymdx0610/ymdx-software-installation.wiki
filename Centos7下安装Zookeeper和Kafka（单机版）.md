@@ -20,7 +20,7 @@ export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
 # zookeeper env
 export ZOOKEEPER_HOME=/opt/app/zk/zookeeper-3.4.14
-export PATH=$PATH:${JAVA_HOME}/bin:${ZOOKEEPER_HOME}/bin
+export PATH=${JAVA_HOME}/bin:${ZOOKEEPER_HOME}/bin:$PATH
 保存配置后，使配置立即生效：source /etc/profile
 启动：
 cd /opt/app/zk/zookeeper-3.4.14/bin
