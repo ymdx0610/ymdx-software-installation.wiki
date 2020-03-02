@@ -1,12 +1,12 @@
 ### 一、安装版本
-- zookeeper：apache-zookeeper-3.5.7.tar.gz , [下载地址](https://www.apache.org/dist/zookeeper/zookeeper-3.5.7/apache-zookeeper-3.5.7.tar.gz)  
+- zookeeper：zookeeper-3.4.14.tar.gz , [下载地址](https://www.apache.org/dist/zookeeper/zookeeper-3.4.14/zookeeper-3.4.14.tar.gz)
 - kafka：kafka_2.11-2.3.0.tgz , [下载地址](http://211.136.65.171/cache/mirror.bit.edu.cn/apache/kafka/2.3.0/kafka_2.11-2.3.0.tgz?ich_args2=110-02104407051410_02ad2211e57dfac949e0c2623852cff3_10001002_9c89622bd4caf3d3933e518939a83798_e315786ef9d2ed57fbfd554a4c137181)  
 
 ### 二、安装zookeeper
 ```
 mkdir -p /opt/app/zk
-tar -zxvf apache-zookeeper-3.5.7.tar.gz -C /opt/app/zk
-cd /opt/app/zk/apache-zookeeper-3.5.7/conf/
+tar -zxvf apache-zookeeper-3.4.14.tar.gz -C /opt/app/zk
+cd /opt/app/zk/apache-zookeeper-3.4.14/conf/
 cp zoo_sample.cfg zoo.cfg
 mkdir -p /opt/app/zk/data
 vim zoo.cfg
@@ -17,17 +17,17 @@ export JAVA_HOME=/usr/local/java/jdk1.8.0_191
 export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
 # zookeeper env
-export ZOOKEEPER_HOME=/opt/app/zk/apache-zookeeper-3.5.7
+export ZOOKEEPER_HOME=/opt/app/zk/apache-zookeeper-3.4.14
 export PATH=$PATH:${JAVA_HOME}/bin:${ZOOKEEPER_HOME}/bin
 保存配置后，使配置立即生效：source /etc/profile
 启动：
-cd /opt/app/zk/apache-zookeeper-3.5.7/bin
+cd /opt/app/zk/apache-zookeeper-3.4.14/bin
 ./zkServer.sh start
 ```
 
-./bin/zkServer.sh start #失败 cat logs/*.log
+> 异常与解决办法
 ```
-[root@localhost apache-zookeeper-3.5.7]# cat logs/zookeeper-root-server-localhost.localdomain.out 
+[root@localhost apache-zookeeper-3.4.14]# cat logs/zookeeper-root-server-localhost.localdomain.out 
 错误: 找不到或无法加载主类 org.apache.zookeeper.server.quorum.QuorumPeerMain
 ```
 查看README.md文件内容，需要执行mvn clean install和mvn javadoc:aggregate两个命令，操作步骤如下：
@@ -35,33 +35,22 @@ cd /opt/app/zk/apache-zookeeper-3.5.7/bin
 ### mvn clean install，在执行此命令时又报如下错误：
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project zookeeper: There are test failures.
 [ERROR] 
-[ERROR] Please refer to /opt/app/zk/apache-zookeeper-3.5.7/zookeeper-server/target/surefire-reports for the individual test results.
+[ERROR] Please refer to /opt/app/zk/apache-zookeeper-3.4.14/zookeeper-server/target/surefire-reports for the individual test results.
 [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
 
-解决办法一：修改pom.xml，再执行mvn clean install
-<plugin>    
-    <groupId>org.apache.maven.plugins</groupId>    
-    <artifactId>maven-surefire-plugin</artifactId>    
-    <version>2.4.2</version>    
-    <configuration>    
-      <skipTests>true</skipTests>    
-    </configuration>    
-</plugin>
-
-解决办法二：
+解决办法：
 mvn clean package -Dmaven.test.skip=true（推荐）
 
 mvn javadoc:aggregate
 
 再次启动：
-cd /opt/app/zk/apache-zookeeper-3.5.7/bin
+cd /opt/app/zk/apache-zookeeper-3.4.14/bin
 ./zkServer.sh start
 控制台打印如下内容，表示启动成功！
 
 ZooKeeper JMX enabled by default
-Using config: /opt/app/zk/apache-zookeeper-3.5.7/bin/../conf/zoo.cfg
+Using config: /opt/app/zk/apache-zookeeper-3.4.14/bin/../conf/zoo.cfg
 Starting zookeeper ... STARTED
-
 ```
 
 进入bin目录，启动、停止、重启分和查看当前节点状态（包括集群中是何角色）：
@@ -77,16 +66,13 @@ Starting zookeeper ... STARTED
 mkdir -p /opt/app/kafka/
 cd /opt/download/
 tar -zxvf kafka_2.11-2.3.0.tgz -C /opt/app/kafka/
-cd /opt/app/kafka//kafka_2.11-2.3.0/config/
+cd /opt/app/kafka/kafka_2.11-2.3.0/config/
 
 - vim server.properties
-（1）将log.dirs=/tmp/kafka-logs 修改为 log.dirs=/opt/app/kafka/data/kafka-logs
-（2）添加配置：listeners=PLAINTEXT://172.16.49.131:9092
-（3）添加配置：advertised.listeners=PLAINTEXT://172.16.49.131:9092
+（1）添加配置：listeners=PLAINTEXT://172.16.49.131:9092
+（2）添加配置：advertised.listeners=PLAINTEXT://172.16.49.131:9092
+（3）将log.dirs=/tmp/kafka-logs 修改为 log.dirs=/opt/app/kafka/data/kafka-logs
 （4）将zookeeper.connect=localhost:2181 修改为 zookeeper.connect=172.16.49.131:2181
-
-- vim connect-distributed.properties、connect-standalone.properties、consumer.properties、 producer.properties
-bootstrap.servers=localhost:9092 修改为：bootstrap.servers=PLAINTEXT://172.16.49.131:9092
 
 - vim zookeeper.properties
 将dataDir=/tmp/zookeeper 修改为：dataDir=/opt/app/kafka/data
