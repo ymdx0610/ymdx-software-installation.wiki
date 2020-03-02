@@ -2,6 +2,8 @@
 - zookeeper：zookeeper-3.4.14.tar.gz , [下载地址](https://www.apache.org/dist/zookeeper/zookeeper-3.4.14/zookeeper-3.4.14.tar.gz)
 - kafka：kafka_2.11-2.3.0.tgz , [下载地址](http://211.136.65.171/cache/mirror.bit.edu.cn/apache/kafka/2.3.0/kafka_2.11-2.3.0.tgz?ich_args2=110-02104407051410_02ad2211e57dfac949e0c2623852cff3_10001002_9c89622bd4caf3d3933e518939a83798_e315786ef9d2ed57fbfd554a4c137181)  
 
+> 注意：如果安装的kafka所依赖的zookeeper版本与实际安装的zookeeper版本不一致，可能会最终会导致kafka连接zookeeper出现超时问题！  
+
 ### 二、安装zookeeper
 ```
 mkdir -p /opt/app/zk
@@ -29,18 +31,9 @@ cd /opt/app/zk/apache-zookeeper-3.4.14/bin
 ```
 [root@localhost apache-zookeeper-3.4.14]# cat logs/zookeeper-root-server-localhost.localdomain.out 
 错误: 找不到或无法加载主类 org.apache.zookeeper.server.quorum.QuorumPeerMain
-```
-查看README.md文件内容，需要执行mvn clean install和mvn javadoc:aggregate两个命令，操作步骤如下：
-```
-### mvn clean install，在执行此命令时又报如下错误：
-[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project zookeeper: There are test failures.
-[ERROR] 
-[ERROR] Please refer to /opt/app/zk/apache-zookeeper-3.4.14/zookeeper-server/target/surefire-reports for the individual test results.
-[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
 
-解决办法：
+解决办法：  
 mvn clean package -Dmaven.test.skip=true（推荐）
-
 mvn javadoc:aggregate
 
 再次启动：
