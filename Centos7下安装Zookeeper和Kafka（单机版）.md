@@ -66,17 +66,21 @@ cd /opt/app/kafka/kafka_2.11-2.3.0/config/
 （2）添加配置：advertised.listeners=PLAINTEXT://172.16.49.131:9092
 （3）将log.dirs=/tmp/kafka-logs 修改为 log.dirs=/opt/app/kafka/data/kafka-logs
 （4）将zookeeper.connect=localhost:2181 修改为 zookeeper.connect=172.16.49.131:2181
+ (5) zookeeper.connection.timeout.ms=6000 修改为 zookeeper.connection.timeout.ms=6000000，否则启动时可能会超时中断
 
 - vim zookeeper.properties
-将dataDir=/tmp/zookeeper 修改为：dataDir=/opt/app/kafka/data
+将dataDir=/tmp/zookeeper 修改为：dataDir=/opt/app/zk/data
 
-cd /opt/app/kafka/kafka_2.11-2.3.0/bin
+创建数据与日志目录
+mkdir -p /opt/app/kafka/data/kafka-logs
+
 启动：
+cd /opt/app/kafka/kafka_2.11-2.3.0
 （1）常规模式启动：
-./kafka-server-start.sh ../config/server.properties &
+./kafka-server-start.sh ../config/server.properties
 （2）进程守护模式启动：
-cd /opt/app/kafka/kafka_2.11-2.3.0/bin
-nohup ./kafka-server-start.sh ../config/server.properties >/dev/null 2>&1 &
+nohup ./kafka-server-start.sh ../config/server.properties &
+
 关闭：./kafka-server-stop.sh 
 ```
 
