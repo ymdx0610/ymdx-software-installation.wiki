@@ -10,7 +10,7 @@ cd /opt/app/zk/apache-zookeeper-3.5.7/conf/
 cp zoo_sample.cfg zoo.cfg
 mkdir -p /opt/app/zk/data
 vim zoo.cfg
-将dataDir=/tmp/zookeeper修改为dataDir=/usr/local/zk/data
+将dataDir=/tmp/zookeeper修改为dataDir=/opt/app/zk/data
 配置环境变量vim /etc/profile
 添加如下内容：
 export JAVA_HOME=/usr/local/java/jdk1.8.0_191
@@ -27,16 +27,15 @@ cd /opt/app/zk/apache-zookeeper-3.5.7/bin
 
 ./bin/zkServer.sh start #失败 cat logs/*.log
 ```
-[test01@test01s-Mac-mini /usr/local/apache-zookeeper-3.5.7]$cat logs/zookeeper-test01-server-test01s-Mac-mini.local.out
-Error: Could not find or load main class org.apache.zookeeper.server.quorum.QuorumPeerMain
-Caused by: java.lang.ClassNotFoundException: org.apache.zookeeper.server.quorum.QuorumPeerMain
+[root@localhost apache-zookeeper-3.5.7]# cat logs/zookeeper-root-server-localhost.localdomain.out 
+错误: 找不到或无法加载主类 org.apache.zookeeper.server.quorum.QuorumPeerMain
 ```
 查看README.md文件内容，需要执行mvn clean install和mvn javadoc:aggregate两个命令，操作步骤如下：
 ```
 ### mvn clean install，在执行此命令时又报如下错误：
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project zookeeper: There are test failures.
 [ERROR] 
-[ERROR] Please refer to /usr/local/zk/apache-zookeeper-3.5.7/zookeeper-server/target/surefire-reports for the individual test results.
+[ERROR] Please refer to /opt/app/zk/apache-zookeeper-3.5.7/zookeeper-server/target/surefire-reports for the individual test results.
 [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
 
 解决办法一：修改pom.xml，再执行mvn clean install
@@ -49,7 +48,8 @@ Caused by: java.lang.ClassNotFoundException: org.apache.zookeeper.server.quorum.
     </configuration>    
 </plugin>
 
-解决办法二：mvn clean package -Dmaven.test.skip=true（推荐）
+解决办法二：
+mvn clean package -Dmaven.test.skip=true（推荐）
 
 mvn javadoc:aggregate
 
