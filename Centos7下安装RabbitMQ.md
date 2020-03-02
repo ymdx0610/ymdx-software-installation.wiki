@@ -2,10 +2,10 @@
 - RabbitMQ：3.7.17
 - Erlang：22.0
 
-### 一、安装Erlang
-#### 1.网址
-- [erlang官网](http://www.erlang.org)
-- [下载地址](http://www.erlang.org/downloads)
+### 一、安装Erlang  
+#### 1.网址  
+- [erlang官网](http://www.erlang.org)  
+- [下载地址](http://www.erlang.org/downloads)  
 
 #### 2.yum在线安装
 ```
@@ -16,19 +16,22 @@ erl -version
 ```
 
 #### 3.基于软件包解压缩安装
-- 下载
-``` wget http://erlang.org/download/otp_src_22.0.tar.gz ```
-- 解压
+- 下载  
 ```
-makedir -p /usr/local/erlang/
-tar -xvf otp_src_22.0.tar.gz -C /usr/local/erlang/
+mkdir -p /opt/download/erlang/
+wget http://erlang.org/download/otp_src_22.0.tar.gz
 ```
-- 安装配件
+- 解压  
+```
+mkdir -p /opt/app/erlang/
+tar -xvf otp_src_22.0.tar.gz -C /opt/app/erlang/
+```
+- 安装配件  
 ```
 yum install gcc glibc-devel make ncurses-devel openssl-devel autoconf
 yum install unixODBC unixODBC-devel
 ```
-- 进入解压目录，进行编译
+- 进入解压目录，进行编译  
 ```
 cd otp_src_21.2
 ./otp_build autoconf
@@ -36,7 +39,7 @@ cd otp_src_21.2
 make
 make install
 ```
-- 配置环境变量
+- 配置环境变量  
 ```
 # erlang 默认安装路径 /usr/local/lib/erlang
 # 编辑配置环境变量文件 
@@ -49,7 +52,7 @@ source /etc/profile
 # 查看版本
 erl -version
 ```
-- 验证erlang安装是否成功
+- 验证erlang安装是否成功  
 ``` erl ```
 
 #### 4.安装socat
@@ -61,18 +64,18 @@ erl -version
 ``` sudo rpm -Uvh https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.7.17/rabbitmq-server-3.7.17-1.el7.noarch.rpm ```
 若网络慢，可先下载rpm包，然后安装：``` sudo rpm -Uvh rabbitmq-server-3.7.17-1.el7.noarch.rpm ```
 
-> warning: rabbitmq-server-3.7.17-1.el7.noarch.rpm: Header V4 RSA/SHA256 Signature, key ID 6026dfca: NOKEY
-error: Failed dependencies:
-erlang >= 20.3 is needed by rabbitmq-server-3.7.17-1.el7.noarch
+> warning: rabbitmq-server-3.7.17-1.el7.noarch.rpm: Header V4 RSA/SHA256 Signature, key ID 6026dfca: NOKEY  
+error: Failed dependencies:  
+erlang >= 20.3 is needed by rabbitmq-server-3.7.17-1.el7.noarch  
 
-上述错误及解决方案：
+上述错误及解决方案：  
 ```
 yum -y install epel-release
 yum -y install socat
 rpm -i --nodeps rabbitmq-server-3.7.17-1.el7.noarch.rpm
 ```
 
-#### 3.systemctl命令操作RabbitMQ服务
+#### 3.systemctl命令操作RabbitMQ服务  
 ```
 systemctl start rabbitmq-server
 systemctl status rabbitmq-server
@@ -80,14 +83,14 @@ systemctl restart rabbitmq-server
 # 设置为开机启动
 systemctl enable rabbitmq-server
 ```
-#### 4.开放端口
+#### 4.开放端口  
 ```
 # 增加rabbitMQ端口：5672
 sudo firewall-cmd --add-port=5672/tcp --permanent
 # 重新加载防火墙设置
 sudo firewall-cmd --reload
 ```
-#### 5.添加管理配置插件
+#### 5.添加管理配置插件  
 ```
 #安装web管理页面插件（先启动rabbitmq服务）：
 rabbitmq-plugins enable rabbitmq_management
@@ -97,16 +100,16 @@ sudo firewall-cmd --add-port=15672/tcp --permanent
 sudo firewall-cmd --reload
 ```
 
-> 访问安装好的服务器下的rabbitmq
-http://172.16.49.135:15672/ 
-账号：guest
-密码：guest
-rabbitmq从3.3.0开始禁止使用guest/guest权限通过除localhost外的访问，此版本为3.7
-将回报User can only log in via localhost错误
-解决办法是新添加用户，设置角色权限，并配置远程访问，具体见下面配置
+> 访问安装好的服务器下的rabbitmq  
+http://172.16.49.135:15672/  
+账号：guest  
+密码：guest  
+rabbitmq从3.3.0开始禁止使用guest/guest权限通过除localhost外的访问，此版本为3.7  
+将回报User can only log in via localhost错误  
+解决办法是新添加用户，设置角色权限，并配置远程访问，具体见下面配置  
 
-### 三、RabbitMQ配置
-#### 1.添加用户
+### 三、RabbitMQ配置  
+#### 1.添加用户  
 ```
 # 添加用户
 rabbitmqctl add_user admin 123456
@@ -118,7 +121,7 @@ rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
 # 查看用户权限
 rabbitmqctl list_user_permissions admin
 ```
-#### 2.配置远程访问
+#### 2.配置远程访问  
 ```
 # 修改配置文件
 sudo vi /etc/rabbitmq/rabbitmq.config 
@@ -128,11 +131,11 @@ sudo vi /etc/rabbitmq/rabbitmq.config
 ].
 ```
 #### 3.访问
-http://172.16.49.135:15672/ 
-账号：admin
-密码：123456
+http://172.16.49.135:15672/  
+账号：admin  
+密码：123456  
 
-### 四、RabbitMQ常用命令
+### 四、RabbitMQ常用命令  
 ```
 # 添加用户
 sudo rabbitmqctl add_user <username> <password>  
