@@ -7,8 +7,8 @@
 ### 二、安装zookeeper
 ```
 mkdir -p /opt/app/zk
-tar -zxvf apache-zookeeper-3.4.14.tar.gz -C /opt/app/zk
-cd /opt/app/zk/apache-zookeeper-3.4.14/conf/
+tar -zxvf zookeeper-3.4.14.tar.gz -C /opt/app/zk
+cd /opt/app/zk/zookeeper-3.4.14/conf/
 cp zoo_sample.cfg zoo.cfg
 mkdir -p /opt/app/zk/data
 vim zoo.cfg
@@ -19,17 +19,17 @@ export JAVA_HOME=/usr/local/java/jdk1.8.0_191
 export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
 # zookeeper env
-export ZOOKEEPER_HOME=/opt/app/zk/apache-zookeeper-3.4.14
+export ZOOKEEPER_HOME=/opt/app/zk/zookeeper-3.4.14
 export PATH=$PATH:${JAVA_HOME}/bin:${ZOOKEEPER_HOME}/bin
 保存配置后，使配置立即生效：source /etc/profile
 启动：
-cd /opt/app/zk/apache-zookeeper-3.4.14/bin
+cd /opt/app/zk/zookeeper-3.4.14/bin
 ./zkServer.sh start
 ```
 
 > 异常与解决办法
 ```
-[root@localhost apache-zookeeper-3.4.14]# cat logs/zookeeper-root-server-localhost.localdomain.out 
+[root@localhost zookeeper-3.4.14]# cat logs/zookeeper-root-server-localhost.localdomain.out 
 错误: 找不到或无法加载主类 org.apache.zookeeper.server.quorum.QuorumPeerMain
 
 解决办法：  
@@ -37,12 +37,12 @@ mvn clean package -Dmaven.test.skip=true（推荐）
 mvn javadoc:aggregate
 
 再次启动：
-cd /opt/app/zk/apache-zookeeper-3.4.14/bin
+cd /opt/app/zk/zookeeper-3.4.14/bin
 ./zkServer.sh start
 控制台打印如下内容，表示启动成功！
 
 ZooKeeper JMX enabled by default
-Using config: /opt/app/zk/apache-zookeeper-3.4.14/bin/../conf/zoo.cfg
+Using config: /opt/app/zk/zookeeper-3.4.14/bin/../conf/zoo.cfg
 Starting zookeeper ... STARTED
 ```
 
