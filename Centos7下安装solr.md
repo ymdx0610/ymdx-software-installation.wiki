@@ -106,6 +106,9 @@ filePattern="${sys:solr.log.dir}/solr.log.%i" 修改为 filePattern="/opt/app/so
 fileName="${sys:solr.log.dir}/solr_slow_requests.log" 修改为 fileName="/opt/app/solr/logs/solr_slow_requests.log"
 filePattern="${sys:solr.log.dir}/solr_slow_requests.log.%i" 修改为 filePattern="/opt/app/solr/logs/solr_slow_requests.log.%i"
 
+创建日志目录
+mkdir -p /opt/app/solr/logs/
+
 为tomcat分配指定内存（测试环境，可省）
 vim /opt/app/solr/tomcat-solr/bin/catalina.sh
 # 添加如下配置（根据实际需要进行配置）
