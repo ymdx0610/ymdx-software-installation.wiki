@@ -9,7 +9,7 @@
        mkdir /opt/app/es
 
     2、解压软件包
-       tar -zxvf /opt/downloadelasticsearch-6.3.2.tar.gz -C /opt/app/es
+       tar -zxvf /opt/download/elasticsearch-6.3.2.tar.gz -C /opt/app/es
     
     3、创建独立用户与组（root用户下创建设定）
        (1)创建用户组
@@ -18,8 +18,8 @@
        useradd -g es es
        (3)设置密码
        passwd es
-       New password:devEs&123
-       Retype new password:devEs&123
+       New password:123456
+       Retype new password:123456
       （4）使es用户拥有执行权限
        visudo
        
@@ -43,7 +43,7 @@
        path.data: /opt/app/es/data
        # 日志目录位置，需自己创建，方式同上
        # yum安装则系统自定义，在软件版本或者系统升级时会被删除，所以建议修改
-       /opt/app/es/data/logs
+       path.logs: /opt/app/es/data/logs
        # elasticsearch官网建议生产环境需要设置bootstrap.memory_lock: true
        bootstrap.memory_lock: true
        # 监听访问地址为任意网段
@@ -114,6 +114,7 @@
       启动成功！！！
      
     9、检查9200端口是否对外开放
+    yum -y install net-tools # 安装网络相关工具包
     （1）检查9200端口是否开放：netstat -ntap | grep 9200
     （2）按照进程号杀掉：kill -9 pid
     （3）查看已经开放的端口：firewall-cmd --list-ports
@@ -126,11 +127,11 @@
      cd /opt/app/es/elasticsearch-6.3.2/bin/
      ./elasticsearch -d
      
-     另一台电脑浏览器访问http://172.16.49.136:9200/，成功，如下所示：
+     另一台电脑浏览器访问http://172.16.49.131:9200/，成功，如下所示：
      {
        "name" : "node-1",
        "cluster_name" : "my-es-cluster",
-       "cluster_uuid" : "WDN6zVJQRNWgW2f66b_8rg",
+       "cluster_uuid" : "LpNXXB5RRai9Yrr94x4qXw",
        "version" : {
          "number" : "6.3.2",
          "build_flavor" : "default",
@@ -148,10 +149,10 @@
 
 ### 二、安装Kibana
     1、创建安装路径
-       mkdir -p /opt/app/es/kibana
+       mkdir -p /opt/app/kibana
 
     2、解压软件包
-       tar -zxvf /opt/downloadkibana-6.3.2-linux-x86_64.tar.gz -C /opt/app/kibana
+       tar -zxvf /opt/download/kibana-6.3.2-linux-x86_64.tar.gz -C /opt/app/kibana
       
     3、修改配置文件
     （1）vim /opt/app/kibana/kibana-6.3.2-linux-x86_64/config/kibana.yml
@@ -160,7 +161,7 @@
     server.port: 5601
     
     # 服务IP地址：
-    server.host: "localhost" 修改为 server.host: "172.16.49.136"
+    server.host: "localhost" 修改为 server.host: "172.16.49.131"
 
     # ES链接地址：
     elasticsearch.url: "localhost" 修改为 elasticsearch.url: "http://172.16.254.131:9200"
@@ -186,10 +187,10 @@
        nohup ./kibana > /dev/null 2>&1 &
        
     5、访问
-    http://172.16.49.136:5601
+    http://172.16.49.131:5601
     
     6、点击kibana中的Timelion报错解决方案
-    （1）在DevTools中，执行下列命令‘
+    （1）在DevTools中，执行下列命令
     PUT /iot_log
     { "settings" : { "index" : { } }}
     或者
@@ -213,7 +214,7 @@
     #    user: ${SW_STORAGE_H2_USER:sa}
       elasticsearch:
         # nameSpace: ${SW_NAMESPACE:""}
-        clusterNodes: ${SW_STORAGE_ES_CLUSTER_NODES:172.16.254.131:9200}
+        clusterNodes: ${SW_STORAGE_ES_CLUSTER_NODES:172.16.49.131:9200}
         indexShardsNumber: ${SW_STORAGE_ES_INDEX_SHARDS_NUMBER:2}
         indexReplicasNumber: ${SW_STORAGE_ES_INDEX_REPLICAS_NUMBER:0}
         # Batch process setting, refer to https://www.elastic.co/guide/en/elasticsearch/client/java-api/5.5/java-docs-bulk-processor.html
@@ -233,7 +234,7 @@
       ribbon:
         ReadTimeout: 10000
         # Point to all backend's restHost:restPort, split by ,
-        listOfServers: 172.16.254.131:12800
+        listOfServers: 172.16.49.131:12800
     
     启动：
     cd /opt/app/skywalking/bin/
@@ -261,7 +262,7 @@
     # 应用名称，当前代理的应用名称，用于UI界面分类和展示
     agent.service_name=${SW_AGENT_NAME:Your_ApplicationName}
     # 收集器的地址，这个根据实际情况设置，上述`Collector`在哪台服务器启动，ip就设置为多少。
-    collector.backend_service=${SW_AGENT_COLLECTOR_BACKEND_SERVICES:172.16.254.131:11800}
+    collector.backend_service=${SW_AGENT_COLLECTOR_BACKEND_SERVICES:172.16.49.131:11800}
     
     开发11800、12800端口：
     firewall-cmd --list-ports
@@ -273,9 +274,9 @@
     java -javaagent:agent/skywalking-agent.jar -jar xxx.jar
     
     idea里启动，添加VM启动参数，例如：
-    -javaagent:/Users/lizhongyi/workspace/rograndec/project/chain/chain-etl/agent/skywalking-agent.jar 
+    -javaagent:../xxProject/agent/skywalking-agent.jar 
     -Dskywalking.agent.service_name=test_etl-local 
-    -Dskywalking.collector.backend_service=172.16.254.131:11800    
+    -Dskywalking.collector.backend_service=172.16.49.131:11800    
 
     
 ### 五、附：启动／关闭命令：
