@@ -155,36 +155,38 @@
        tar -zxvf /opt/download/kibana-6.3.2-linux-x86_64.tar.gz -C /opt/app/kibana
       
     3、修改配置文件
-    （1）vim /opt/app/kibana/kibana-6.3.2-linux-x86_64/config/kibana.yml
+    vim /opt/app/kibana/kibana-6.3.2-linux-x86_64/config/kibana.yml
     
-    # 服务端口号：
+    # 服务端口号
     server.port: 5601
     
-    # 服务IP地址：
+    # 服务IP地址
     server.host: "localhost" 修改为 server.host: "172.16.49.131"
 
-    # ES链接地址：
+    # ES链接地址
     elasticsearch.url: "localhost" 修改为 elasticsearch.url: "http://172.16.254.131:9200"
     
     # 配置pid文件存储运行Kibana时的进程号，便于用kill -9 `cat /var/run/kibana.pid`来杀进程。
     pid_file: /var/run/kibana.pid
     
-    # 配置Kibana的日志输出位置：
-    mkdir -p /opt/app/kibana/logs/
+    # 配置Kibana的日志输出位置
     logging.dest: /opt/app/kibana/logs/kibana.log
     
-    3、开放端口：
+    创建日志输出目录
+    mkdir -p /opt/app/kibana/logs/
+    
+    3、开放端口
        firewall-cmd --list-ports
        firewall-cmd --zone=public --add-port=5601/tcp --permanent
        firewall-cmd --reload
        
     4、启动
        cd /opt/app/kibana/kibana-6.3.2-linux-x86_64/bin/
+       
        ./kibana
        
        # 在后台不输出日志的方式运行
-       cd /opt/app/kibana/kibana-6.3.2-linux-x86_64/bin/
-       nohup ./kibana > /dev/null 2>&1 &
+       nohup ./kibana &
        
     5、访问
     http://172.16.49.131:5601
@@ -196,7 +198,7 @@
     或者
     （2）修改elasticsearch.yml文件，添加如下配置（此方法未尝试）
      action.auto_create_index: -l*,+z*
-    
+
 
 ### 三、安装Skywalking服务
     cd /opt/download
