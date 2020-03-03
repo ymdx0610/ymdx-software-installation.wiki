@@ -2,14 +2,14 @@
     1、elasticsearch-6.3.2.tar.gz
     2、kibana-6.3.2-linux-x86_64.tar.gz
     3、apache-skywalking-apm-incubating-6.0.0-GA.tar.gz
-将以上三个软件包上传至服务器/usr/local/src/路径下
+将以上三个软件包上传至服务器/opt/download路径下
 
 ### 一、安装ES
     1、创建安装路径
-       mkdir /usr/local/es
+       mkdir /opt/app/es
 
     2、解压软件包
-       tar -zxvf /usr/local/src/elasticsearch-6.3.2.tar.gz -C /usr/local/es
+       tar -zxvf /opt/downloadelasticsearch-6.3.2.tar.gz -C /opt/app/es
     
     3、创建独立用户与组（root用户下创建设定）
        (1)创建用户组
@@ -27,11 +27,11 @@
        es      ALL=(ALL)       ALL  # 此为新增行
        
     4、更改软件包属主属组
-       chown -R es:es /usr/local/es/elasticsearch-6.3.2/
-       ls -l /usr/local/es/elasticsearch-6.3.2/
+       chown -R es:es /opt/app/es/elasticsearch-6.3.2/
+       ls -l /opt/app/es/elasticsearch-6.3.2/
        
     5、编辑配置文件
-       cd /usr/local/es/elasticsearch-6.3.2/config
+       cd /opt/app/es/elasticsearch-6.3.2/config
        vim elasticsearch.yml
        
        # 设定es群集名称
@@ -40,10 +40,10 @@
        node.name: node-1
        
        # 修改数据目录，此目录为自定义，需要在root用户下创建，且属主属组更改为es
-       path.data: /usr/local/es/data
+       path.data: /opt/app/es/data
        # 日志目录位置，需自己创建，方式同上
        # yum安装则系统自定义，在软件版本或者系统升级时会被删除，所以建议修改
-       /usr/local/es/data/logs
+       /opt/app/es/data/logs
        # elasticsearch官网建议生产环境需要设置bootstrap.memory_lock: true
        bootstrap.memory_lock: true
        # 监听访问地址为任意网段
@@ -52,14 +52,14 @@
        http.port: 9200
        
     6、编辑完成配置文件后，数据目录以及日志文件目录需要创建
-       sudo mkdir -p /usr/local/es/data
-       sudo mkdir -p /usr/local/es/data/logs
-       sudo chown -R es:es /usr/local/es/data
-       sudo chown -R es:es /usr/local/es/data/logs
+       sudo mkdir -p /opt/app/es/data
+       sudo mkdir -p /opt/app/es/data/logs
+       sudo chown -R es:es /opt/app/es/data
+       sudo chown -R es:es /opt/app/es/data/logs
     
     7、切换到es用户，启动es
        su es
-       cd /usr/local/es/elasticsearch-6.3.2/bin/
+       cd /opt/app/es/elasticsearch-6.3.2/bin/
        ./elasticsearch  # 加上 -d 参数，后台运行
     
     8、启动异常及解决之道
@@ -69,16 +69,16 @@
       
       （2）Java HotSpot(TM) 64-Bit Server VM warning: Cannot open file logs/gc.log due to Permission denied
          
-         Exception in thread "main" org.elasticsearch.bootstrap.BootstrapException: java.nio.file.AccessDeniedException: /usr/local/es/elasticsearch-6.3.2/config/elasticsearch.keystore
-         Likely root cause: java.nio.file.AccessDeniedException: /usr/local/es/elasticsearch-6.3.2/config/elasticsearch.keystore
+         Exception in thread "main" org.elasticsearch.bootstrap.BootstrapException: java.nio.file.AccessDeniedException: /opt/app/es/elasticsearch-6.3.2/config/elasticsearch.keystore
+         Likely root cause: java.nio.file.AccessDeniedException: /opt/app/es/elasticsearch-6.3.2/config/elasticsearch.keystore
          因为第一次启动不小心用了root启动，导致用root生成了对应的文件。切换es账号之后，没有对应文件的权限导致，删除相关的东西即可。
          
       解决之道：
       su root
-      rm -rf /usr/local/es/elasticsearch-6.3.2/config/elasticsearch.keystore
+      rm -rf /opt/app/es/elasticsearch-6.3.2/config/elasticsearch.keystore
       
       su es
-      cd /usr/local/es/elasticsearch-6.3.2/bin/
+      cd /opt/app/es/elasticsearch-6.3.2/bin/
       ./elasticsearch
       
       （3）2019-05-30 23:17:54,794 main ERROR Unable to locate appender "deprecation_rolling" for logger config "org.elasticsearch.deprecation"
@@ -108,7 +108,7 @@
       sysctl -p
       
       su es
-      cd /usr/local/es/elasticsearch-6.3.2/bin/
+      cd /opt/app/es/elasticsearch-6.3.2/bin/
       ./elasticsearch
       
       启动成功！！！
@@ -123,7 +123,7 @@
     （5）重新载入防火墙的配置：firewall-cmd --reload
     （6）重启：
      su es
-     cd /usr/local/es/elasticsearch-6.3.2/bin/
+     cd /opt/app/es/elasticsearch-6.3.2/bin/
      ./elasticsearch -d
      
      另一台电脑浏览器访问http://172.16.49.136:9200/，成功，如下所示：
@@ -148,13 +148,13 @@
 
 ### 二、安装Kibana
     1、创建安装路径
-       mkdir -p /usr/local/es/kibana
+       mkdir -p /opt/app/es/kibana
 
     2、解压软件包
-       tar -zxvf /usr/local/src/kibana-6.3.2-linux-x86_64.tar.gz -C /usr/local/kibana
+       tar -zxvf /opt/downloadkibana-6.3.2-linux-x86_64.tar.gz -C /opt/app/kibana
       
     3、修改配置文件
-    （1）vim /usr/local/kibana/kibana-6.3.2-linux-x86_64/config/kibana.yml
+    （1）vim /opt/app/kibana/kibana-6.3.2-linux-x86_64/config/kibana.yml
     
     # 服务端口号：
     server.port: 5601
@@ -169,8 +169,8 @@
     pid_file: /var/run/kibana.pid
     
     # 配置Kibana的日志输出位置：
-    mkdir -p /usr/local/kibana/logs/
-    logging.dest: /usr/local/kibana/logs/kibana.log
+    mkdir -p /opt/app/kibana/logs/
+    logging.dest: /opt/app/kibana/logs/kibana.log
     
     3、开放端口：
        firewall-cmd --list-ports
@@ -178,11 +178,11 @@
        firewall-cmd --reload
        
     4、启动
-       cd /usr/local/kibana/kibana-6.3.2-linux-x86_64/bin/
+       cd /opt/app/kibana/kibana-6.3.2-linux-x86_64/bin/
        ./kibana
        
        # 在后台不输出日志的方式运行
-       cd /usr/local/kibana/kibana-6.3.2-linux-x86_64/bin/
+       cd /opt/app/kibana/kibana-6.3.2-linux-x86_64/bin/
        nohup ./kibana > /dev/null 2>&1 &
        
     5、访问
@@ -198,12 +198,12 @@
     
 
 ### 三、安装Skywalking服务
-    cd /usr/local/src
+    cd /opt/download
     tar -zxvf apache-skywalking-apm-incubating-6.0.0-GA.tar.gz
     mv apache-skywalking-apm-incubating skywalking
-    mv skywalking/ /usr/local/
+    mv skywalking/ /opt/app/
     
-    vim /usr/local/skywalking/config/application.yml
+    vim /opt/app/skywalking/config/application.yml
     修改配置如下：
     
     storage:
@@ -222,7 +222,7 @@
         flushInterval: ${SW_STORAGE_ES_FLUSH_INTERVAL:10} # flush the bulk every 10 seconds whatever the number of requests
         concurrentRequests: ${SW_STORAGE_ES_CONCURRENT_REQUESTS:2} # the number of concurrent requests
     
-    vim /usr/local/skywalking/webapp/webapp.yml
+    vim /opt/app/skywalking/webapp/webapp.yml
     修改配置如下：
     
     server:
@@ -236,7 +236,7 @@
         listOfServers: 172.16.254.131:12800
     
     启动：
-    cd /usr/local/skywalking/bin/
+    cd /opt/app/skywalking/bin/
     sh startup.sh
     
 
@@ -282,7 +282,7 @@
 
     # 启动ES
     su es
-    cd /usr/local/es/elasticsearch-6.3.2/bin/
+    cd /opt/app/es/elasticsearch-6.3.2/bin/
     ./elasticsearch -d
     
     # 关闭ES
@@ -291,14 +291,14 @@
     
     # 启动kibana
     su root
-    cd /usr/local/kibana/kibana-6.3.2-linux-x86_64/bin/
+    cd /opt/app/kibana/kibana-6.3.2-linux-x86_64/bin/
     nohup ./kibana > /dev/null 2>&1 &
     
     # 关闭kinana
     kill -9 `cat /var/run/kibana.pid`
     
     # 启动skywalking
-    cd /usr/local/skywalking/bin/
+    cd /opt/app/skywalking/bin/
     sh startup.sh
     
     # 关闭skywalking
