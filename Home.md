@@ -23,6 +23,8 @@
 |[Centos7下搭建Zookeeper集群](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下搭建Zookeeper集群)|||
 |[Centos7下安装solr](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装solr)|||
 |[Centos7下安装部署es、kinbana、skywalking](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装部署es、kinbana、skywalking)|||
+|[Centos7下安装Nginx](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Nginx)|https://pan.baidu.com/s/1YQtLBd0fHq99d4EIK7fYeA|yegz|  
+
 
 
 
