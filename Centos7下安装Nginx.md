@@ -49,7 +49,7 @@ $ tar -zxvf nginx-1.9.9.tar.gz
 ```
 $ mkdir /opt/app/nginx
 $ cd /opt/download/nginx-1.9.9
-$ ./configure --prefix=/opt/app/nginx
+$ ./configure --prefix=/opt/app/nginx --with-http_ssl_module
 $ make & make install
 ``` 
 5、查看nginx版本  
