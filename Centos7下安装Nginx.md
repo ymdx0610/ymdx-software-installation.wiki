@@ -61,12 +61,12 @@ $ /opt/app/nginx/sbin/nginx -v
 
 ```
 # 根据需要进行配置
-vim /opt/app/nginx/conf/nginx.conf  
+vim /opt/app/nginx/conf/nginx.conf
 
 # 查看配置
-cat /opt/app/nginx/conf/nginx.conf  
+cat /opt/app/nginx/conf/nginx.conf
 
-# 检查配置文件nginx.conf的正确性  
+# 检查配置文件nginx.conf的正确性
 /opt/app/nginx/sbin/nginx -t
 ```
 
