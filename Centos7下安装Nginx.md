@@ -52,7 +52,6 @@ $ useradd -g nginx -s /sbin/nologin nginx
 ```
 4、编译安装  
 ```
-$ mkdir /opt/app/nginx
 $ cd /opt/download/nginx-1.9.9
 $ ./configure --prefix=/opt/app/nginx --user=nginx --group=nginx --with-http_ssl_module
 $ make & make install
