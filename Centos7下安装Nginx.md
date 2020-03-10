@@ -45,11 +45,16 @@ $ wget http://nginx.org/download/nginx-1.9.9.tar.gz
 ``` 
 $ tar -zxvf nginx-1.9.9.tar.gz
 ``` 
-3、编译安装  
+3、创建用户和用户组  
+```
+$ groupadd nginx
+$ useradd -g nginx -s /sbin/nologin nginx
+```
+4、编译安装  
 ```
 $ mkdir /opt/app/nginx
 $ cd /opt/download/nginx-1.9.9
-$ ./configure --prefix=/opt/app/nginx --with-http_ssl_module
+$ ./configure --prefix=/opt/app/nginx --user=nginx --group=nginx --with-http_ssl_module
 $ make & make install
 ``` 
 5、查看nginx版本  
