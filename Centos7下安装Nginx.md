@@ -17,11 +17,11 @@ $ wget http://downloads.sourceforge.net/project/pcre/pcre/8.44/pcre-8.44.tar.gz
 ```
 2、解压安装包:  
 ``` 
-tar -zxvf pcre-8.44.tar.gz -C /opt/app/
+tar -zxvf pcre-8.44.tar.gz
 ``` 
 3、进入安装包目录  
 ``` 
-$ cd /opt/app/pcre-8.44
+$ cd pcre-8.44
 ``` 
 4、编译安装  
 ``` 
