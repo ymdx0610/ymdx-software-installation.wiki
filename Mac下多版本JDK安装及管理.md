@@ -11,12 +11,14 @@ $ /usr/libexec/java_home -V
 ```
 $ vim ~/.bash_profile
 
-# 添加如下配置
+## 添加如下配置
 export JAVA_8_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_241.jdk/Contents/Home
 export JAVA_11_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.6.jdk/Contents/Home
 export JAVA_13_HOME=/Library/Java/JavaVirtualMachines/jdk-13.0.2.jdk/Contents/Home
+
 export PATH=$JAVA_HOME/bin:$PATH
 export CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+
 # 默认JDK为JDK8
 export JAVA_HOME=$JAVA_8_HOME
 
