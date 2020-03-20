@@ -6,7 +6,7 @@
 |:----|:----|:----|
 |Mac-VM-Centos7|https://www.jianshu.com/p/b1698c7ee770||
 |[Mac-VM-Centos7配置静态IP](https://github.com/ymdx0610/ymdx-software-installation/wiki/Mac-VM-Centos7配置静态IP)|||
-|[Mac系统下配置Java环境](https://github.com/ymdx0610/ymdx-software-installation/wiki/Mac系统下配置Java环境)|https://pan.baidu.com/s/1u3Bgk5JVk14UxHG3RyQrPg|rzhb|
+|[Mac下JDK的安装与卸载](https://github.com/ymdx0610/ymdx-software-installation/wiki/Mac下JDK的安装与卸载)|https://pan.baidu.com/s/1u3Bgk5JVk14UxHG3RyQrPg|rzhb|
 |[Mac下多版本JDK安装及管理](https://github.com/ymdx0610/ymdx-software-installation/wiki/Mac下多版本JDK安装及管理)|||
 |[Centos7下安装Java环境](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Java环境)|https://pan.baidu.com/s/1wXFfrRVxztBN0Hzz9CHtMQ|uqeb|
 |[Centos7下安装Git](https://github.com/ymdx0610/ymdx-software-installation/wiki/Centos7下安装Git)|https://mirrors.edge.kernel.org/pub/software/scm/git/||

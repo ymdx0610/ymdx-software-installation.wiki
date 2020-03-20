@@ -1,3 +1,5 @@
+### 安装  
+
 1. 列出所有Java版本信息
 ```
 /usr/libexec/java_home -V
@@ -21,4 +23,14 @@ source .bash_profile
 5. 查看环境变量JDK版本
 ```
 java -version
+```
+
+### 卸载  
+
+```
+sudo rm -fr /Library/Internet\ Plug-Ins/JavaAppletPlugin.plugin
+sudo rm -fr /Library/PreferencesPanes/JavaControlPanel.prefpane
+
+ls /Library/Java/JavaVirtualMachines/
+sudo rm -rf /Library/Java/JavaVirtualMachines/jdk1.8.0_191.jdk
 ```
